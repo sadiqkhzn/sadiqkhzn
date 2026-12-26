@@ -9,11 +9,12 @@ sys.path.insert(0, str(HERE.parent / "jellyfish"))
 from fetch import LOGIN, ask  # noqa: E402
 
 README = HERE.parent.parent / "README.md"
+GAP = "&nbsp;&nbsp;&nbsp; "
 START, END = "<!-- projects -->", "<!-- /projects -->"
 KINDS = {
     "Agents and search": ["langchain-ai/langchain", "langchain-ai/docs", "neuml/txtai", "run-llama/liteparse",
-                          "lancedb/lancedb", "qdrant/mcp-server-qdrant"],
-    "Data": ["dbcli/mycli", "feast-dev/feast", "piskvorky/smart_open", "petl-developers/petl"],
+                          "qdrant/mcp-server-qdrant"],
+    "Data": ["dbcli/mycli", "lancedb/lancedb", "feast-dev/feast", "piskvorky/smart_open", "petl-developers/petl"],
     "Python tools": ["psf/black", "schemathesis/schemathesis", "pypa/packaging", "pypa/bandersnatch"],
     "Apps and web": ["symfony/symfony", "kivy/kivy", "marcomusy/vedo", "PyConAPAC/PyConAPAC.github.io"],
 }
@@ -34,14 +35,16 @@ def table(repos, count):
         name = NAMES.get(repo, repo.split("/")[1])
         link = f"https://github.com/{repo}/pulls?q=is%3Apr+is%3Amerged+author%3A{LOGIN}"
         likes = count.get(repo.lower(), 0)
-        return f'<a href="{link}">{name}</a>' + (f" <sub>{short(likes)} ★</sub>" if likes >= 100 else "")
+        # a name and its stars stay on one line
+        name = name.replace("-", "&#8209;").replace(" ", "&nbsp;")
+        return f'<a href="{link}">{name}</a>' + (f"&nbsp;<small>{short(likes)}&nbsp;★</small>" if likes >= 100 else "")
 
     known = {repo for group in KINDS.values() for repo in group}
     rows = "<table>\n"
     for kind, group in [*KINDS.items(), ("More", sorted(repos - known))]:
         mine = sorted(repos & set(group), key=lambda repo: -count.get(repo.lower(), 0))
         if mine:
-            rows += f"<tr><td nowrap><b>{kind}</b></td><td>{', '.join(map(cell, mine))}</td></tr>\n"
+            rows += f"<tr><td nowrap><b>{kind}</b></td><td>{GAP.join(map(cell, mine))}</td></tr>\n"
     return rows + "</table>"
 
 
