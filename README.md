@@ -23,4 +23,4 @@
 - 🌱 Exploring GraphRAG, AI memory systems, and distributed agent architectures
 - 👯 Interested in AI infrastructure, developer tooling, and engineering-heavy B2B systems
 - 💬 Ask me about backend systems, GraphRAG, orchestration layers, and large-scale data platforms
-- 🪼 The jellyfish is my year on GitHub, and every tentacle is a project that merged my pull requests. [Code's here](scripts/jellyfish)
+- 🪼 The jellyfish is my year on GitHub, and every tentacle is a project that merged my pull requests.
