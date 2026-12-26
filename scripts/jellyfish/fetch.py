@@ -59,8 +59,7 @@ def main():
 
     age = dt.date.today() - dt.date.fromisoformat(old["drawn"])
     redraw = prs(new) != prs(old) or age.days >= 7
-    if redraw:
-        DATA.write_text(json.dumps(new, indent=1))
+    DATA.write_text(json.dumps(new, indent=1))
     print(len(new["merged"]), "merged,", "redrawing" if redraw else "nothing new")
     if "GITHUB_OUTPUT" in os.environ:
         with open(os.environ["GITHUB_OUTPUT"], "a") as out:
