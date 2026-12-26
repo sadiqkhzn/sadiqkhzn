@@ -43,7 +43,7 @@ def table(repos, count):
     for kind, group in [*KINDS.items(), ("More", sorted(repos - known))]:
         mine = sorted(repos & set(group), key=lambda repo: -count.get(repo.lower(), 0))
         if mine:
-            rows += f"<tr><td nowrap><b>{kind}</b></td><td>{GAP.join(map(cell, mine))}</td></tr>\n"
+            rows += f"<tr><td nowrap><b>{kind}</b></td><td width="100%">{GAP.join(map(cell, mine))}</td></tr>\n"
     return rows + "</table>"
 
 

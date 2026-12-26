@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/**"]
+    paths: ["scripts/**", "!scripts/cards/projects.py"]
 
 permissions:
   contents: write
