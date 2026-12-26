@@ -13,17 +13,14 @@
   </picture>
 </a>
 
-Hey, I'm Sadiq. I find bugs in open source projects and fix them, mostly in Python.
+<h1 align="left">Sadiq Khan</h1>
 
-The jellyfish is my year on GitHub. Its skin is my contributions, and every tentacle is a project that merged my pull requests. [Code's here](scripts/jellyfish).
+<div align="center" style="margin: 12px 0;">
+  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=15&duration=3500&pause=1000&color=808080&center=true&vCenter=true&repeat=true&width=850&lines=Distributed+systems+with+one+component+that+happens+to+think;Context+engineering+%3E+prompt+engineering;Building+things+that+survive+production;Infrastructure+is+the+product" />
+</div>
 
-A few of the fixes:
-
-- [Black](https://github.com/psf/black/pull/5972): it crashed on awaited calls with extra parentheses
-- [Kivy](https://github.com/kivy/kivy/pull/9722): labels could split a word when part of it was bold or a link
-- [Schemathesis](https://github.com/schemathesis/schemathesis/pull/6783): 12:30 in a YAML file was read as 750
-- [smart_open](https://github.com/piskvorky/smart_open/pull/1056): a protected S3 file could be emptied by opening it and writing nothing
-
-Right now I'm working on multi-agent systems and retrieval. I also made [Inspector](https://github.com/sadiqkhzn/Inspector), a Mac app that shows what's eating your disk and slowing your boot, and [vsc-pokemons](https://github.com/sadiqkhzn/vsc-pokemons), which puts animated Pokémon in VS Code.
-
-You can find me at [sadiqs.space](https://sadiqs.space) or on [LinkedIn](https://www.linkedin.com/in/sadiqkhzn).
+- 🔭 Working on multi-agent orchestration systems and retrieval infrastructure
+- 🌱 Exploring GraphRAG, AI memory systems, and distributed agent architectures
+- 👯 Interested in AI infrastructure, developer tooling, and engineering-heavy B2B systems
+- 💬 Ask me about backend systems, GraphRAG, orchestration layers, and large-scale data platforms
+- 🪼 The jellyfish is my year on GitHub, and every tentacle is a project that merged my pull requests. [Code's here](scripts/jellyfish)
