@@ -9,6 +9,7 @@ from pathlib import Path
 
 LOGIN = os.environ.get("LOGIN", "sadiqkhzn")
 DATA = Path(__file__).parent / "data.json"
+PRIVATE = Path(__file__).parent / "private.txt"  # how many got merged in private repos, kept by hand
 API = "https://api.github.com"
 YEAR = """query($login: String!) {
   user(login: $login) { contributionsCollection { contributionCalendar {
@@ -50,7 +51,8 @@ def year():
 
 def main():
     old = json.loads(DATA.read_text()) if DATA.exists() else {"merged": [], "days": [], "drawn": "2000-01-01"}
-    new = {"merged": merged(), "days": year(), "drawn": str(dt.date.today())}
+    new = {"merged": merged(), "private": int(PRIVATE.read_text()), "days": year(),
+           "drawn": str(dt.date.today())}
     if len(new["merged"]) < len(old["merged"]) - 3:
         sys.exit("far fewer pull requests than last time, so the picture stays as it is")
 
@@ -58,9 +60,9 @@ def main():
         return {(pr["repo"], pr["number"]) for pr in data["merged"]}
 
     age = dt.date.today() - dt.date.fromisoformat(old["drawn"])
-    redraw = prs(new) != prs(old) or age.days >= 7
+    redraw = prs(new) != prs(old) or new["private"] != old.get("private", 0) or age.days >= 7
     DATA.write_text(json.dumps(new, indent=1))
-    print(len(new["merged"]), "merged,", "redrawing" if redraw else "nothing new")
+    print(len(new["merged"]), "public and", new["private"], "private merged,", "redrawing" if redraw else "nothing new")
     if "GITHUB_OUTPUT" in os.environ:
         with open(os.environ["GITHUB_OUTPUT"], "a") as out:
             out.write(f"redraw={str(redraw).lower()}\n")

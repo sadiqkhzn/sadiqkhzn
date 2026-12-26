@@ -48,10 +48,12 @@ def table(repos, count):
 
 
 def main():
-    merged = json.loads((HERE.parent / "jellyfish/data.json").read_text())["merged"]
+    data = json.loads((HERE.parent / "jellyfish/data.json").read_text())
+    merged, private = data["merged"], data.get("private", 0)
     others = [pr["repo"] for pr in merged if not pr["repo"].startswith(f"{LOGIN}/")]
     repos = set(others)
-    line = f"<p>Of those {len(merged):,}, {len(others)} went into other people's projects:</p>"
+    line = (f"<p>Of those {len(merged) + private:,}, {private} are in private repos and "
+            f"{len(others)} went into other people's open source projects:</p>")
     text = README.read_text()
     if START not in text or END not in text:
         return print("no place for the table in the README, leaving it alone")

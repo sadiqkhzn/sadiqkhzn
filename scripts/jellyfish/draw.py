@@ -69,7 +69,7 @@ class Jellyfish:
     def __init__(self, data, layout="wide"):
         self.look = LAYOUTS[layout]
         self.w, self.h = (v * SCALE for v in self.look["size"])
-        self.count = str(len(data["merged"]))
+        self.count = str(len(data["merged"]) + data.get("private", 0))
         rng = np.random.default_rng(2)
 
         repos = {}
