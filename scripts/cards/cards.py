@@ -153,8 +153,8 @@ def sea(t, moving):
             for step in range(16):
                 lift = math.sin(far * 1.25 - TAU * step / 16)
                 frames.append(dict(cy=y - 9 * lift, r=1.7 + .7 * lift))
-            colour = t["accent"] if far < 1 else t["main"]
-            out += shape("circle", frames, 3.6, moving, cx=n(x), fill=colour)
+            color = t["accent"] if far < 1 else t["main"]
+            out += shape("circle", frames, 3.6, moving, cx=n(x), fill=color)
     return out
 
 
