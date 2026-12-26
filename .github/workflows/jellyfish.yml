@@ -1,0 +1,50 @@
+name: Jellyfish
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/jellyfish/**"]
+
+permissions:
+  contents: write
+
+concurrency: jellyfish
+
+jobs:
+  draw:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Get the last data
+        run: |
+          git fetch --depth 1 origin output || exit 0
+          git show FETCH_HEAD:data.json > scripts/jellyfish/data.json
+
+      - name: Look for new merges
+        id: look
+        run: python3 scripts/jellyfish/fetch.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Draw
+        if: steps.look.outputs.redraw == 'true' || github.event_name != 'schedule'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -qy --no-install-recommends ffmpeg
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q -r scripts/jellyfish/requirements.txt
+          /tmp/venv/bin/python scripts/jellyfish/render.py /tmp/out
+          cp scripts/jellyfish/data.json /tmp/out/
+
+      - name: Save to the output branch
+        if: steps.look.outputs.redraw == 'true' || github.event_name != 'schedule'
+        run: |
+          cd /tmp/out
+          git init -q -b output
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Draw the jellyfish"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" output
