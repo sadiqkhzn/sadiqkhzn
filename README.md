@@ -30,8 +30,9 @@
 
 The jellyfish is my year on GitHub, and every tentacle is a project that merged my pull requests.
 
+<p>My work is in these projects:</p>
+
 <!-- projects -->
-<p>Of those 405, 30 went into other people's projects:</p>
 <table>
 <tr><td nowrap><b>Agents and search</b></td><td><a href="https://github.com/langchain-ai/langchain/pulls?q=is%3Apr+is%3Amerged+author%3Asadiqkhzn">langchain</a>&nbsp;151k&nbsp;★&nbsp;&nbsp; <a href="https://github.com/neuml/txtai/pulls?q=is%3Apr+is%3Amerged+author%3Asadiqkhzn">txtai</a>&nbsp;14k&nbsp;★&nbsp;&nbsp; <a href="https://github.com/qdrant/mcp-server-qdrant/pulls?q=is%3Apr+is%3Amerged+author%3Asadiqkhzn">mcp&#8209;server&#8209;qdrant</a>&nbsp;1.6k&nbsp;★&nbsp;&nbsp; <a href="https://github.com/langchain-ai/docs/pulls?q=is%3Apr+is%3Amerged+author%3Asadiqkhzn">langchain&nbsp;docs</a>&nbsp;479&nbsp;★</td></tr>
 <tr><td nowrap><b>Data</b></td><td><a href="https://github.com/run-llama/liteparse/pulls?q=is%3Apr+is%3Amerged+author%3Asadiqkhzn">liteparse</a>&nbsp;14k&nbsp;★&nbsp;&nbsp; <a href="https://github.com/lancedb/lancedb/pulls?q=is%3Apr+is%3Amerged+author%3Asadiqkhzn">lancedb</a>&nbsp;12k&nbsp;★&nbsp;&nbsp; <a href="https://github.com/dbcli/mycli/pulls?q=is%3Apr+is%3Amerged+author%3Asadiqkhzn">mycli</a>&nbsp;12k&nbsp;★&nbsp;&nbsp; <a href="https://github.com/feast-dev/feast/pulls?q=is%3Apr+is%3Amerged+author%3Asadiqkhzn">feast</a>&nbsp;7.4k&nbsp;★&nbsp;&nbsp; <a href="https://github.com/petl-developers/petl/pulls?q=is%3Apr+is%3Amerged+author%3Asadiqkhzn">petl</a>&nbsp;1.3k&nbsp;★</td></tr>

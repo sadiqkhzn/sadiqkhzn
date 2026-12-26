@@ -1,4 +1,4 @@
-"""Writes the part of the README on other people's projects: how many merges, and a table with their stars."""
+"""Writes the table of other people's projects in the README, by kind and with their stars."""
 import json
 import sys
 import urllib.parse
@@ -48,12 +48,8 @@ def table(repos, count):
 
 
 def main():
-    data = json.loads((HERE.parent / "jellyfish/data.json").read_text())
-    merged, private = data["merged"], data.get("private", 0)
-    others = [pr["repo"] for pr in merged if not pr["repo"].startswith(f"{LOGIN}/")]
-    repos = set(others)
-    line = (f"<p>Of those {len(merged) + private:,}, {private} are in private repos and "
-            f"{len(others)} went into other people's open source projects:</p>")
+    merged = json.loads((HERE.parent / "jellyfish/data.json").read_text())["merged"]
+    repos = {pr["repo"] for pr in merged if not pr["repo"].startswith(f"{LOGIN}/")}
     text = README.read_text()
     if START not in text or END not in text:
         return print("no place for the table in the README, leaving it alone")
@@ -63,7 +59,7 @@ def main():
     names = sorted(repos)
     for k in range(0, len(names), 20):
         count.update(stars(names[k:k + 20]))
-    README.write_text(f"{before}{START}\n{line}\n{table(repos, count)}\n{END}{after}")
+    README.write_text(f"{before}{START}\n{table(repos, count)}\n{END}{after}")
 
 
 if __name__ == "__main__":
