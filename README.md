@@ -1,4 +1,4 @@
-<a href="https://github.com/search?q=author%3Asadiqkhzn+is%3Apr+is%3Amerged+is%3Apublic+-user%3Asadiqkhzn&type=pullrequests&s=created&o=desc">
+<a href="https://github.com/search?q=author%3Asadiqkhzn+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests&s=created&o=desc">
   <picture>
     <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/sadiqkhzn/sadiqkhzn/output/jellyfish-phone-dark.webp">
     <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/sadiqkhzn/sadiqkhzn/output/jellyfish-phone-light.webp">

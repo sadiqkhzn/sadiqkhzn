@@ -27,8 +27,8 @@ def ask(path, body=None):
 
 
 def merged():
-    """Public pull requests of mine that other people's projects merged."""
-    query = urllib.parse.quote(f"is:pr is:merged is:public author:{LOGIN} -user:{LOGIN}")
+    """Every public pull request of mine that got merged, in my own projects too."""
+    query = urllib.parse.quote(f"is:pr is:merged is:public author:{LOGIN}")
     found, page = [], 1
     while True:
         answer = ask(f"/search/issues?q={query}&per_page=100&page={page}")

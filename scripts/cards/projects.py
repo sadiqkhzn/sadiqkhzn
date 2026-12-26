@@ -1,4 +1,4 @@
-"""Writes the table of projects in the README, by kind and with their stars."""
+"""Writes the part of the README on other people's projects: how many merges, and a table with their stars."""
 import json
 import sys
 import urllib.parse
@@ -15,7 +15,7 @@ KINDS = {
     "Agents and search": ["langchain-ai/langchain", "langchain-ai/docs", "neuml/txtai", "qdrant/mcp-server-qdrant"],
     "Data": ["run-llama/liteparse", "lancedb/lancedb", "dbcli/mycli", "feast-dev/feast", "petl-developers/petl"],
     "Python tools": ["psf/black", "schemathesis/schemathesis", "piskvorky/smart_open", "pypa/packaging", "pypa/bandersnatch"],
-    "Apps and web": ["symfony/symfony", "kivy/kivy", "marcomusy/vedo", "PyConAPAC/PyConAPAC.github.io"],
+    "Apps and web": ["symfony/symfony", "kivy/kivy", "formatjs/formatjs", "marcomusy/vedo", "PyConAPAC/PyConAPAC.github.io"],
 }
 NAMES = {"langchain-ai/docs": "langchain docs", "PyConAPAC/PyConAPAC.github.io": "PyConAPAC"}
 
@@ -48,7 +48,10 @@ def table(repos, count):
 
 
 def main():
-    repos = {pr["repo"] for pr in json.loads((HERE.parent / "jellyfish/data.json").read_text())["merged"]}
+    merged = json.loads((HERE.parent / "jellyfish/data.json").read_text())["merged"]
+    others = [pr["repo"] for pr in merged if not pr["repo"].startswith(f"{LOGIN}/")]
+    repos = set(others)
+    line = f"<p>Of those {len(merged):,}, {len(others)} went into other people's projects:</p>"
     text = README.read_text()
     if START not in text or END not in text:
         return print("no place for the table in the README, leaving it alone")
@@ -58,7 +61,7 @@ def main():
     names = sorted(repos)
     for k in range(0, len(names), 20):
         count.update(stars(names[k:k + 20]))
-    README.write_text(f"{before}{START}\n{table(repos, count)}\n{END}{after}")
+    README.write_text(f"{before}{START}\n{line}\n{table(repos, count)}\n{END}{after}")
 
 
 if __name__ == "__main__":
