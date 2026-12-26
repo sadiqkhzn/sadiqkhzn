@@ -9,13 +9,12 @@ sys.path.insert(0, str(HERE.parent / "jellyfish"))
 from fetch import LOGIN, ask  # noqa: E402
 
 README = HERE.parent.parent / "README.md"
-GAP = "&nbsp;&nbsp;&nbsp; "
+GAP = "&nbsp;&nbsp; "
 START, END = "<!-- projects -->", "<!-- /projects -->"
 KINDS = {
-    "Agents and search": ["langchain-ai/langchain", "langchain-ai/docs", "neuml/txtai", "run-llama/liteparse",
-                          "qdrant/mcp-server-qdrant"],
-    "Data": ["dbcli/mycli", "lancedb/lancedb", "feast-dev/feast", "piskvorky/smart_open", "petl-developers/petl"],
-    "Python tools": ["psf/black", "schemathesis/schemathesis", "pypa/packaging", "pypa/bandersnatch"],
+    "Agents and search": ["langchain-ai/langchain", "langchain-ai/docs", "neuml/txtai", "qdrant/mcp-server-qdrant"],
+    "Data": ["run-llama/liteparse", "lancedb/lancedb", "dbcli/mycli", "feast-dev/feast", "petl-developers/petl"],
+    "Python tools": ["psf/black", "schemathesis/schemathesis", "piskvorky/smart_open", "pypa/packaging", "pypa/bandersnatch"],
     "Apps and web": ["symfony/symfony", "kivy/kivy", "marcomusy/vedo", "PyConAPAC/PyConAPAC.github.io"],
 }
 NAMES = {"langchain-ai/docs": "langchain docs", "PyConAPAC/PyConAPAC.github.io": "PyConAPAC"}
@@ -37,7 +36,7 @@ def table(repos, count):
         likes = count.get(repo.lower(), 0)
         # a name and its stars stay on one line
         name = name.replace("-", "&#8209;").replace(" ", "&nbsp;")
-        return f'<a href="{link}">{name}</a>' + (f"&nbsp;<small>{short(likes)}&nbsp;★</small>" if likes >= 100 else "")
+        return f'<a href="{link}">{name}</a>' + (f"&nbsp;{short(likes)}&nbsp;★" if likes >= 100 else "")
 
     known = {repo for group in KINDS.values() for repo in group}
     rows = "<table>\n"

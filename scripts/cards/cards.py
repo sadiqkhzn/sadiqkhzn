@@ -192,7 +192,7 @@ def numbers(days, today):
     for _ in range(12):
         months.append((dt.date(year, month, 1).strftime("%b"), sum(c for d, c in days if (d.year, d.month) == (year, month))))
         year, month = (year, month - 1) if month > 1 else (year - 1, 12)
-    return dict(active=sum(c > 0 for _, c in days) / len(days), streak=best, busiest=max(c for _, c in days),
+    return dict(active=sum(c > 0 for _, c in days), of=len(days), streak=best, busiest=max(c for _, c in days),
                 total=sum(c for _, c in days), months=months[::-1])
 
 
@@ -205,7 +205,7 @@ def year(layout, t, data):
         size, ring, stats = (400, 392), (88, 98, 54, 12), (184, 42, 52)
         left, step, width, base, tall, head = 22, 30, 17, 354, 112, (22, 207)
     cx, cy, r, thick = ring
-    share = look["active"]
+    share = look["active"] / look["of"]
     a = TAU * share
     arc = f"M{cx} {cy - r}A{r} {r} 0 {int(share > .5)} 1 {n(cx + r * math.sin(a))} {n(cy - r * math.cos(a))}"
     length = r * a
@@ -214,7 +214,7 @@ def year(layout, t, data):
     body += f'<path class="arc" d="{arc}" fill="none" stroke="{t["main"]}" stroke-width="{thick}" stroke-linecap="round"/>'
     body += (f'<circle class="move" r="{n(thick * .22)}" fill="#fff" opacity=".9"><animateMotion dur="7s" repeatCount="indefinite" '
              f'calcMode="spline" keyTimes="0;.5;1" keyPoints="0;1;0" keySplines=".45 0 .55 1;.45 0 .55 1" path="{arc}"/></circle>\n')
-    body += f'<text class="m" x="{cx}" y="{cy + 5}" font-size="{n(r * .47)}" text-anchor="middle">{share * 100:.0f}%</text>'
+    body += f'<text class="m" x="{cx}" y="{cy + 5}" font-size="{n(r * .47)}" text-anchor="middle">{look["active"]}</text>'
     body += f'<text x="{cx}" y="{cy + 23}" font-size="12" text-anchor="middle">days active</text>\n'
     x, y, gap = stats
     for k, (value, label) in enumerate(((look["total"], "contributions in a year"), (look["streak"], "days in a row"),
@@ -242,7 +242,7 @@ def year(layout, t, data):
     defs = f'<defs><clipPath id="floor"><rect width="{size[0]}" height="{base}"/></clipPath></defs>'
     style = (f".arc{{stroke-dasharray:{n(length + 1)} 999;animation:arc 1.4s ease-out both}}@keyframes arc{{from{{stroke-dasharray:0 999}}}}\n"
              ".up{animation:up .9s cubic-bezier(.2,.8,.3,1) both}@keyframes up{from{transform:translateY(var(--h))}}")
-    return page(size, t, "0123456789,%", body, defs, style)
+    return page(size, t, "0123456789,", body, defs, style)
 
 
 def main():
