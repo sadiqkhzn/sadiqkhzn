@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/jellyfish/**"]
+    paths: ["scripts/**"]
 
 permissions:
   contents: write
@@ -38,6 +38,7 @@ jobs:
           python3 -m venv /tmp/venv
           /tmp/venv/bin/pip install -q -r scripts/jellyfish/requirements.txt
           /tmp/venv/bin/python scripts/jellyfish/render.py /tmp/out
+          /tmp/venv/bin/python scripts/cards/cards.py /tmp/out
           cp scripts/jellyfish/data.json /tmp/out/
 
       - name: Save to the output branch
@@ -48,3 +49,14 @@ jobs:
           git add .
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Draw the jellyfish"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" output
+
+      - name: Update the project table
+        if: steps.look.outputs.redraw == 'true' || github.event_name != 'schedule'
+        run: |
+          git pull -q --ff-only origin main
+          python3 scripts/cards/projects.py
+          git diff --quiet README.md && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update my projects" README.md
+          git push -q origin HEAD:main
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

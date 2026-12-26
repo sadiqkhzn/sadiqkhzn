@@ -11,6 +11,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from colors import COLORS
 from paint import FIRST, Font, draw_dots, draw_letters, fill_mesh
 
 HERE = Path(__file__).parent
@@ -20,17 +21,15 @@ SCALE = 2
 CAMERA = 9.5
 FOCAL = 905 * SCALE
 
+def flat(c, bell, faint, **rest):
+    """The bell keeps one color all over, only the light on it changes."""
+    return dict(page=c["page"], top=c[bell], low=c[bell], edge=c["lit"], body=c[faint], rim=c[faint], name=c["text"],
+                number=c["accent"], count=c["accent"], arms=c["main"], thread=c["side"], speck=c[faint], **rest)
+
+
 THEMES = {
-    "dark": dict(
-        page="#0d1117", top="#8deaff", low="#8c7bff", edge="#7be9ff", body="#3a7bff", rim="#8a5cff",
-        name="#c9f3ff", number="#ff86d3", count="#ff8fd8", arms="#c56bf0", thread="#5db4ff", speck="#5f9bb0",
-        soft=1.0, skin=.80, far=.30,
-    ),
-    "light": dict(
-        page="#ffffff", top="#0a7fb5", low="#4a35cf", edge="#5cc8ec", body="#8fb4ff", rim="#a78bff",
-        name="#0b3a63", number="#c4167f", count="#c4167f", arms="#a24ad0", thread="#7fb0d8", speck="#a9c6d6",
-        soft=.85, skin=.92, far=.22,
-    ),
+    "dark": flat(COLORS["dark"], "lit", "side", soft=1.0, skin=.80, far=.30),
+    "light": flat(COLORS["light"], "main", "lit", soft=.85, skin=.92, far=.22),
 }
 # picture size, size and place of the bell, where the tentacles end, text size, where the text fades in
 LAYOUTS = {
